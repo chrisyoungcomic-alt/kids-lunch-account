@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>The Kids Lunch Account Preview</title>
+<title>The Kids Lunch Account — Clear a School's Lunch Debt</title>
+<meta name="description" content="Find a school, help clear its overdue lunch balance, and kids just eat. School and donor interest forms are open; no donations are being taken yet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -157,13 +158,24 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 .next li:before{content:counter(n);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--mustard);color:#2b1f00;font-weight:800;display:grid;place-items:center;font-size:.9rem}
 .next b{display:block}
 .next span{color:var(--muted);font-size:.92rem}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;margin-top:28px;align-items:stretch}
+.about-card{background:var(--green);color:#fff;border-radius:22px;padding:30px}
+.about-card .initials{width:72px;height:72px;border-radius:50%;background:var(--mustard);color:#2b1f00;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.7rem;margin-bottom:20px}
+.about-card h3{font-size:2rem}
+.about-card .role{color:var(--mustard);font-weight:800;margin:6px 0 16px}
+.about-card p{color:#d7e9dd}
+.about-copy{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+.about-copy p{color:var(--muted);margin-bottom:16px}
+.about-copy p strong{color:var(--ink)}
+.about-copy .sig{font-family:Caveat,cursive;font-size:1.8rem;color:var(--red);margin:4px 0 0}
+.out a{font-weight:800;text-underline-offset:3px}
 footer{padding:54px 0 64px;color:var(--muted);font-size:.9rem}
 footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;padding-top:26px}
   .brand{margin-bottom:22px}
   .hero-img{transform:none}
-  .steps-grid,.cards,.gift,.math-grid,.vs,.next{grid-template-columns:1fr}
+  .steps-grid,.cards,.gift,.math-grid,.vs,.next,.about{grid-template-columns:1fr}
   .step+.step{border-left:0;border-top:1px solid var(--line);padding-left:0}
   .trust{grid-template-columns:1fr 1fr}
   .form-grid{grid-template-columns:1fr}
@@ -176,7 +188,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 </style>
 </head>
 <body>
-<div class="strip">PREVIEW FOR CHRIS <span>— this is what the site could look like. No donations are being taken, and the schools below are samples.</span></div>
+<div class="strip">NOW FORMING <span>— school and donor interest forms are open. No donations are being taken yet, and the schools below are clearly labeled samples.</span></div>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -191,6 +203,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
       <div class="hero-links">
         <a href="#schools">See schools that need help</a>
         <a href="#join">List your school →</a>
+        <a href="#about">Meet the founder</a>
       </div>
       <p class="note">Michigan feeds its kids free. A lot of states don't — yet.</p>
     </div>
@@ -209,7 +222,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 <section id="schools">
   <p class="kicker">the fun part —</p>
   <h2>Schools close to a clean slate</h2>
-  <p class="sub">This is what real listings would look like. <strong>These six are made-up samples</strong> so you can feel the page — try the search, the filters, and the “almost there” one. That last-$212 feeling is the whole engine: people love finishing something.</p>
+  <p class="sub">This is what real listings will look like. <strong>These six are made-up samples</strong> while the first schools sign up — try the search and filters, and notice that last-$212 feeling. People love finishing something.</p>
   <div class="filters" id="filters" aria-label="Filter sample schools"></div>
   <div class="cards" id="cards"></div>
 </section>
@@ -217,7 +230,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 <section id="gift">
   <p class="kicker">try a gift —</p>
   <h2>What giving would feel like</h2>
-  <p class="sub">No checkout, no card — just the receipt a donor would see, including the small operating commission out in the open. Hiding it kills trust; showing it builds it.</p>
+  <p class="sub">No checkout and no card yet — just the receipt a donor will see, with the small operating commission out in the open. Hiding it kills trust; showing it builds it.</p>
   <div class="gift">
     <div class="panel">
       <label for="schoolSel">School</label>
@@ -227,7 +240,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
       <label for="custom">…or your own amount ($)</label>
       <input class="full" id="custom" type="number" min="1" step="1" placeholder="e.g. 35" inputmode="numeric">
       <label class="check"><input type="checkbox" id="cover" checked><span>I'll cover the operating cost too, so the full amount lands on the lunch balance.</span></label>
-      <p class="small" style="margin-top:14px">Commission shown here at 5% just for the preview — the real number would be yours to set.</p>
+      <p class="small" style="margin-top:14px">This example uses a 5% operating commission. The final rate will be kept small and posted plainly before any donation is ever accepted.</p>
     </div>
     <div class="panel dark receipt" id="receipt" aria-live="polite"></div>
   </div>
@@ -244,10 +257,29 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
   </div>
 </section>
 
+<section id="about">
+  <p class="kicker">who's behind this?</p>
+  <h2>About &amp; leadership</h2>
+  <div class="about">
+    <div class="about-card">
+      <div class="initials" aria-hidden="true">CY</div>
+      <h3>Chris Young</h3>
+      <p class="role">Founder &amp; Executive Director</p>
+      <p>Michigan-based educator, comedian and humorist — and the person who will read every school and donor form that comes in.</p>
+    </div>
+    <div class="about-copy">
+      <p>Chris has <strong>worked in education for many years</strong>, and also <strong>travels as a comedian and humorist</strong> — clubs, colleges, churches, corporate events, and cruise ships. From a young age, he has always had an interest in <strong>helping others in need</strong>, and the classroom and the road have both shown him how small help, given at the right moment, can change a kid's whole day.</p>
+      <p>Michigan currently covers free school lunch in its budget. A lot of other states don't, and the overdue balances sit on cafeteria accounts and on kids. The Kids Lunch Account is Chris's long-held idea for a simple, honest bridge: a school lists one total number, anybody can chip in toward it, and the balance gets cleared — <strong>without any child's name ever appearing.</strong></p>
+      <p>We're starting free and small, on purpose. No money is being handled yet. First we find the schools that want help and the people who want to give it — then we build the payment side properly, with a small, clearly posted operating commission and every dollar shown on the receipt.</p>
+      <p class="sig">— Chris Young, Gregory, Michigan</p>
+    </div>
+  </div>
+</section>
+
 <section id="join">
-  <p class="kicker">the free test version</p>
-  <h2>Two forms. That's the whole first site.</h2>
-  <p class="sub">Before any money handling, nonprofit paperwork, or payment processor — just find out if schools raise a hand and if donors do. In this preview the button only writes out what someone entered.</p>
+  <p class="kicker">raise your hand</p>
+  <h2>Two forms. That's how this starts.</h2>
+  <p class="sub">Before any money handling, we're finding the schools that need help and the people who want to give it. Fill one in and it opens a ready-to-send email to Chris at chrisyoungcomic@gmail.com — nothing is charged, and no child's information is ever asked for.</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-form="schoolForm">I'm a school</button>
     <button class="tab" role="tab" aria-selected="false" data-form="donorForm">I'd chip in</button>
@@ -255,91 +287,50 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 
   <form class="panel" id="schoolForm">
     <div class="form-grid">
-      <div><label for="sName">School or district</label><input class="full" id="sName" placeholder="Riverside Unified"></div>
-      <div><label for="sWhere">Town &amp; state</label><input class="full" id="sWhere" placeholder="Toledo, OH"></div>
-      <div><label for="sRole">Your role</label><select class="full" id="sRole"><option>Food service director</option><option>Principal</option><option>Superintendent's office</option><option>School board</option><option>Other</option></select></div>
-      <div><label for="sDebt">Rough overdue balance ($)</label><input class="full" id="sDebt" type="number" min="0" placeholder="4,200" inputmode="numeric"></div>
-      <div class="span2"><label for="sEmail">Work email</label><input class="full" id="sEmail" type="email" placeholder="you@yourschool.org"></div>
+      <div><label for="sName">School name *</label><input class="full" id="sName" placeholder="Maple Street Elementary" required></div>
+      <div><label for="sDistrict">School district</label><input class="full" id="sDistrict" placeholder="Riverside Unified"></div>
+      <div><label for="sWhere">Town</label><input class="full" id="sWhere" placeholder="Toledo"></div>
+      <div><label for="sState">State *</label><input class="full" id="sState" placeholder="OH" maxlength="30" required></div>
+      <div><label for="sDebt">Rough overdue lunch balance ($)</label><input class="full" id="sDebt" type="number" min="0" placeholder="4200" inputmode="numeric"></div>
+      <div><label for="sContact">Contact name *</label><input class="full" id="sContact" placeholder="Your name" required></div>
+      <div><label for="sRole">Your role</label><select class="full" id="sRole"><option>Food service director</option><option>Principal</option><option>Superintendent's office</option><option>School board</option><option>Teacher or staff</option><option>Other</option></select></div>
+      <div><label for="sEmail">Work email *</label><input class="full" id="sEmail" type="email" placeholder="you@yourschool.org" required></div>
+      <div class="span2"><label for="sNotes">Anything we should know? (optional)</label><textarea class="full" id="sNotes" placeholder="How the balance built up, best time to reach you, who approves a listing…"></textarea></div>
     </div>
-    <button class="btn" type="submit">Preview what we'd receive</button>
+    <button class="btn" type="submit">Email this to Chris</button>
+    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to chrisyoungcomic@gmail.com. Please don't include any student's name or personal information.</p>
     <div class="out" id="schoolOut"></div>
   </form>
 
   <form class="panel" id="donorForm" hidden>
     <div class="form-grid">
-      <div><label for="dName">First name</label><input class="full" id="dName" placeholder="Chris"></div>
-      <div><label for="dWhere">Town or state you'd help</label><input class="full" id="dWhere" placeholder="Anywhere it's needed"></div>
-      <div><label for="dAmt">You'd probably give</label><select class="full" id="dAmt"><option>$5–$10, impulse buy</option><option>$25</option><option>$50–$100</option><option>I'd clear a whole school</option><option>My business would sponsor one</option></select></div>
-      <div><label for="dEmail">Email</label><input class="full" id="dEmail" type="email" placeholder="you@example.com"></div>
+      <div><label for="dName">Your name *</label><input class="full" id="dName" placeholder="First and last, or just first" required></div>
+      <div><label for="dEmail">Email *</label><input class="full" id="dEmail" type="email" placeholder="you@example.com" required></div>
+      <div><label for="dWhere">School, town, or state you'd help</label><input class="full" id="dWhere" placeholder="Anywhere it's needed"></div>
+      <div><label for="dAmt">You'd probably give</label><select class="full" id="dAmt"><option>$5–$10, impulse buy</option><option>$25</option><option>$50–$100</option><option>I'd clear a whole school</option><option>My business would sponsor one</option><option>Not sure yet — keep me posted</option></select></div>
+      <div class="span2"><label for="dNotes">Anything else? (optional)</label><textarea class="full" id="dNotes" placeholder="A school we should reach out to, a business that might sponsor one…"></textarea></div>
     </div>
-    <button class="btn" type="submit">Preview what we'd receive</button>
+    <button class="btn" type="submit">Email this to Chris</button>
+    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to chrisyoungcomic@gmail.com. No donation is taken now — this just puts you on the launch list.</p>
     <div class="out" id="donorOut"></div>
   </form>
 </section>
 
 <section>
-  <p class="kicker">now the honest math, Chris</p>
-  <h2>A small commission is small money — until it isn't</h2>
-  <p class="sub">Drag it. This is the part to see clearly before building anything: the commission only becomes real income at real volume, and volume means a lot of schools signed up.</p>
-  <div class="math"><div class="math-grid">
-    <div>
-      <label for="volume">Lunch debt cleared in a year</label>
-      <div class="big" id="volOut">$50,000</div>
-      <input type="range" id="volume" min="5000" max="1000000" step="5000" value="50000">
-      <label>Operating commission</label>
-      <div class="seg" id="rates"></div>
-    </div>
-    <div class="math-rows" id="mathRows"></div>
-  </div></div>
-</section>
-
-<div class="decision" id="decision">
-  <p class="kicker">your actual question</p>
-  <h2>Build it — or sell the domain?</h2>
-  <p class="sub">The idea is already proven: All for Lunch (allforlunch.org) has run as a 501(c)(3) since 2017 and raised over $2 million, with schools applying for a donation page and donors able to cover the 3.83% processing. That cuts both ways — it proves people give, and it means you're not first.</p>
-  <div class="vs">
-    <div>
-      <p class="who">Option A</p><h3>Build it</h3>
-      <ul>
-        <li>Your edge is real: a stage, an audience, and a story. “The comic who clears lunch debt” travels.</li>
-        <li>Simpler than the competition — search any school, see one number, finish it.</li>
-        <li>Feeds everything else: bookings, press, Rolling Green Room, the Cooper book audience.</li>
-        <li class="bad">Schools are the bottleneck. Districts move slow and someone has to call them.</li>
-        <li class="bad">Handling other people's money means a payment processor, records, and nonprofit/tax decisions.</li>
-        <li class="bad">At 5%, $50,000 cleared is $2,500 — a good deed long before it's a paycheck.</li>
-      </ul>
-    </div>
-    <div>
-      <p class="who">Option B</p><h3>Sell the domain</h3>
-      <ul>
-        <li>You hold both .com and .org — that's the pair a nonprofit or lunch-payment company wants.</li>
-        <li>Zero work, zero liability, no school district ever calls you.</li>
-        <li>The phrase says exactly what it is. No explaining needed.</li>
-        <li class="bad">It's a long name, and the buyer pool is tiny — a handful of nonprofits and school-payment companies.</li>
-        <li class="bad">A bare domain is worth far less than one with a working site, signups, and a story attached.</li>
-        <li class="bad">Once it's gone, the idea's gone with it.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="verdict">
-    <h3>Don't choose yet. Do both, cheap.</h3>
-    <p>Put this page up free at thekidslunchaccount.com with the two interest forms and no money handling, and quietly list the domains as “make an offer” at the same time. If schools and donors raise their hands, you have a real thing — and a domain worth much more. If a buyer shows up first with real money, you take it with no regrets. Either way you're deciding with evidence instead of a guess, and it costs you about nothing.</p>
-  </div>
-</div>
-
-<section>
-  <h2>If you say go</h2>
+  <p class="kicker">honest and small</p>
+  <h2>How the money will work — when there is money</h2>
+  <p class="sub">Right now there isn't any, and that's deliberate. When donations open, the site will keep a small operating commission — the example above uses 5% — shown on the receipt before anyone pays, with the option for donors to cover it so the full gift lands on the lunch balance. Funds will be kept separate from any personal account and paid to school districts, never to individuals. The final rate and payment setup will be posted here plainly before the first dollar is accepted.</p>
   <ol class="next">
-    <li><b>Put the free page live</b><span>This design, real forms, no payments. Same free hosting as chrisyoungcomic.com.</span></li>
-    <li><b>List the domains, make-an-offer</b><span>.com and .org together. No price tag — let a buyer name the first number.</span></li>
-    <li><b>Mention it once on stage &amp; Facebook</b><span>One post tells us more than a month of wondering. Watch which form fills up.</span></li>
-    <li><b>Decide in 60 days</b><span>Schools signed up? Build the payment side properly. Silence or an offer? Sell it clean.</span></li>
+    <li><b>Schools raise a hand</b><span>Food service directors and principals tell us the total overdue balance. No student names, ever.</span></li>
+    <li><b>We verify, then list</b><span>One call with the district to confirm the number before a real listing replaces a sample.</span></li>
+    <li><b>Donors get the first email</b><span>Everyone on the launch list hears when their school or state goes live.</span></li>
+    <li><b>Balances go to zero</b><span>Paid to the district, receipt shown, kids just eat.</span></li>
   </ol>
 </section>
 
 </main>
 <footer><div class="wrap">
-  <span><strong>The Kids Lunch Account</strong> — preview only. Sample schools, sample numbers, no donations taken.</span>
+  <span><strong>The Kids Lunch Account</strong> · Chris Young, Founder &amp; Executive Director · <a href="mailto:chrisyoungcomic@gmail.com">chrisyoungcomic@gmail.com</a><br>Sample schools and sample numbers for now — no donations are being taken yet.</span>
   <span>No kid's name. Ever.</span>
 </div></footer>
 
@@ -393,7 +384,7 @@ function render(){
       +'<div class="bar" role="img" aria-label="'+pct+' percent raised"><i style="width:'+pct+'%"></i></div>'
       +'<div class="meta"><span><b>'+money(s.raised)+"</b> raised</span><span>"+pct+"% of "+money(s.debt)+"</span></div>";
     var b=document.createElement("button"); b.type="button";
-    b.textContent=pct>=80?"Help finish this one":"Preview a gift";
+    b.textContent=pct>=80?"See how finishing it works":"See an example gift";
     b.onclick=function(){document.getElementById("schoolSel").value=s.name;drawReceipt();document.getElementById("gift").scrollIntoView({behavior:"smooth"})};
     el.appendChild(b); box.appendChild(el);
   });
@@ -426,12 +417,12 @@ function drawReceipt(){
   document.getElementById("receipt").innerHTML=
     '<div class="school">'+s.name+'</div><p class="rwhere">'+s.town+", "+s.state+" · sample listing</p>"
     +'<div class="rline"><span>Goes to the lunch balance</span><b>'+cents(toSchool)+"</b></div>"
-    +'<div class="rline"><span>Operating commission (5% preview)</span><b>'+cents(fee)+"</b></div>"
+    +'<div class="rline"><span>Operating commission (5% example)</span><b>'+cents(fee)+"</b></div>"
     +'<div class="rline total"><span>You\'d pay</span><b>'+cents(total)+"</b></div>"
     +'<div class="impact">'+(left===0
         ? "<strong>That clears it.</strong> Every account at this school goes to zero — that's the post people share."
         : "That leaves <strong>"+money(left)+"</strong> to go, and covers roughly <strong>"+lunches+" lunches</strong> at an example $3.50 a tray.")
-    +'</div><p class="small" style="margin-top:14px">Preview only — no card, no charge, no real school.</p>';
+    +'</div><p class="small" style="margin-top:14px">Example only — no card, no charge, and this is a sample school.</p>';
 }
 sel.onchange=drawReceipt;
 document.getElementById("cover").onchange=drawReceipt;
@@ -448,43 +439,45 @@ document.getElementById("custom").addEventListener("input",function(e){
     document.getElementById("donorForm").hidden=t.dataset.form!=="donorForm";
   };
 });
-function show(id,text){var o=document.getElementById(id);o.textContent=text;o.classList.add("show")}
+function mailtoOut(id,subject,body,thanks){
+  var href="mailto:chrisyoungcomic@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  var o=document.getElementById(id); o.innerHTML="";
+  var p=document.createElement("div"); p.textContent=thanks+"\n\nIf your email app didn't open, ";
+  var a=document.createElement("a"); a.href=href; a.textContent="tap here to send it";
+  var tail=document.createTextNode(", or email chrisyoungcomic@gmail.com directly.");
+  p.appendChild(a); p.appendChild(tail); o.appendChild(p); o.classList.add("show");
+  window.location.href=href;
+}
 function val(id,fb){var v=document.getElementById(id).value.trim();return v||fb}
 document.getElementById("schoolForm").addEventListener("submit",function(e){
   e.preventDefault();
-  show("schoolOut","New school interested\n\n"+val("sName","(school not named)")+" — "+val("sWhere","(town not given)")+"\nContact: "+document.getElementById("sRole").value+" · "+val("sEmail","(no email yet)")+"\nRough overdue balance: "+(document.getElementById("sDebt").value?money(+document.getElementById("sDebt").value):"not given")+"\n\nNext step would be one verification call — then the listing goes up.");
+  var debt=document.getElementById("sDebt").value;
+  var body="Hi Chris,\n\nOur school is interested in The Kids Lunch Account.\n\n"
+    +"School name: "+val("sName","")+"\n"
+    +"District: "+val("sDistrict","(not given)")+"\n"
+    +"Town: "+val("sWhere","(not given)")+"\n"
+    +"State: "+val("sState","")+"\n"
+    +"Rough overdue lunch balance: "+(debt?money(+debt):"(not given)")+"\n\n"
+    +"Contact: "+val("sContact","")+" ("+document.getElementById("sRole").value+")\n"
+    +"Work email: "+val("sEmail","")+"\n"
+    +"Notes: "+val("sNotes","(none)")+"\n\n"
+    +"(No student names or personal information included.)";
+  mailtoOut("schoolOut","School interested: "+val("sName","")+", "+val("sState",""),body,
+    "Thank you — your email to Chris is ready to send. Next step is one verification call with your district, then a real listing.");
 });
 document.getElementById("donorForm").addEventListener("submit",function(e){
   e.preventDefault();
-  show("donorOut","New donor interested\n\n"+val("dName","Someone")+" would help: "+val("dWhere","anywhere it's needed")+"\nLikely gift: "+document.getElementById("dAmt").value+"\nEmail: "+val("dEmail","(no email yet)")+"\n\nThat's your launch list — the first email writes itself: “Your school is up. It's $212 from done.”");
+  var body="Hi Chris,\n\nI'd chip in to The Kids Lunch Account when it launches.\n\n"
+    +"Name: "+val("dName","")+"\n"
+    +"Email: "+val("dEmail","")+"\n"
+    +"School / town / state I'd help: "+val("dWhere","Anywhere it's needed")+"\n"
+    +"I'd probably give: "+document.getElementById("dAmt").value+"\n"
+    +"Notes: "+val("dNotes","(none)")+"\n";
+  mailtoOut("donorOut","Donor interested: "+val("dName",""),body,
+    "You're on the launch list once that email sends. No donation is taken now — you'll hear from Chris when a school near you goes live.");
 });
 
-/* math */
-var rate=0.05, ratesBox=document.getElementById("rates");
-[0.03,0.05,0.08,0.10].forEach(function(r){
-  var b=document.createElement("button");b.type="button";b.className="amt";b.textContent=Math.round(r*100)+"%";
-  b.setAttribute("aria-pressed",r===0.05);
-  b.onclick=function(){rate=r;[].forEach.call(ratesBox.children,function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");drawMath()};
-  ratesBox.appendChild(b);
-});
-function drawMath(){
-  var v=+document.getElementById("volume").value;
-  document.getElementById("volOut").textContent=money(v);
-  var cut=v*rate;
-  var schools=Math.max(1,Math.round(v/3500));
-  document.getElementById("mathRows").innerHTML=
-    '<div class="mline"><span>Commission for the year</span><b>'+money(cut)+"</b></div>"
-    +'<div class="mline"><span>Per month, roughly</span><b>'+money(cut/12)+"</b></div>"
-    +'<div class="mline"><span>Schools cleared (at a sample $3,500 each)</span><b>~'+schools+"</b></div>"
-    +'<div class="mline"><span>Lunches covered (at an example $3.50)</span><b>~'+Math.floor(v/3.5).toLocaleString("en-US")+"</b></div>"
-    +'<p class="small" style="margin-top:14px">'+(v<100000
-      ? "At this size it's a good deed with a tip jar — worth doing for the story and the audience, not the income."
-      : v<400000 ? "Now it's a real side income — and it took a lot of district phone calls to get here."
-      : "This is a job, with staff and paperwork. Also the point where the domain itself gets valuable.")+"</p>";
-}
-document.getElementById("volume").addEventListener("input",drawMath);
-
-render(); drawReceipt(); drawMath();
+render(); drawReceipt();
 </script>
 </body>
 </html>
