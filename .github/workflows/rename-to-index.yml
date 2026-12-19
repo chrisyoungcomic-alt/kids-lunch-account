@@ -15,5 +15,5 @@ jobs:
           mv -f the-kids-lunch-account-preview.html index.html
           ls -l index.html
           git add -A -- index.html the-kids-lunch-account-preview.html
-          git commit -m "Add Executive Director bio and interest forms"
+          git commit -m "Use executive.director email"
           git push
