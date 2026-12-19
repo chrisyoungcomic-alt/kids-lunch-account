@@ -170,6 +170,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 .about-copy .sig{font-family:Caveat,cursive;font-size:1.8rem;color:var(--red);margin:4px 0 0}
 .out a{font-weight:800;text-underline-offset:3px}
 footer{padding:54px 0 64px;color:var(--muted);font-size:.9rem}
+footer,.sub,.small,.out{overflow-wrap:anywhere}
 footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;padding-top:26px}
@@ -279,7 +280,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 <section id="join">
   <p class="kicker">raise your hand</p>
   <h2>Two forms. That's how this starts.</h2>
-  <p class="sub">Before any money handling, we're finding the schools that need help and the people who want to give it. Fill one in and it opens a ready-to-send email to Chris at chrisyoungcomic@gmail.com — nothing is charged, and no child's information is ever asked for.</p>
+  <p class="sub">Before any money handling, we're finding the schools that need help and the people who want to give it. Fill one in and it opens a ready-to-send email to Chris at executive.director@thekidslunchaccount.com — nothing is charged, and no child's information is ever asked for.</p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-form="schoolForm">I'm a school</button>
     <button class="tab" role="tab" aria-selected="false" data-form="donorForm">I'd chip in</button>
@@ -298,7 +299,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
       <div class="span2"><label for="sNotes">Anything we should know? (optional)</label><textarea class="full" id="sNotes" placeholder="How the balance built up, best time to reach you, who approves a listing…"></textarea></div>
     </div>
     <button class="btn" type="submit">Email this to Chris</button>
-    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to chrisyoungcomic@gmail.com. Please don't include any student's name or personal information.</p>
+    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to executive.director@thekidslunchaccount.com. Please don't include any student's name or personal information.</p>
     <div class="out" id="schoolOut"></div>
   </form>
 
@@ -311,7 +312,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
       <div class="span2"><label for="dNotes">Anything else? (optional)</label><textarea class="full" id="dNotes" placeholder="A school we should reach out to, a business that might sponsor one…"></textarea></div>
     </div>
     <button class="btn" type="submit">Email this to Chris</button>
-    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to chrisyoungcomic@gmail.com. No donation is taken now — this just puts you on the launch list.</p>
+    <p class="small" style="margin-top:12px">Opens your email app with everything filled in, addressed to executive.director@thekidslunchaccount.com. No donation is taken now — this just puts you on the launch list.</p>
     <div class="out" id="donorOut"></div>
   </form>
 </section>
@@ -330,7 +331,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px;display:flex;just
 
 </main>
 <footer><div class="wrap">
-  <span><strong>The Kids Lunch Account</strong> · Chris Young, Founder &amp; Executive Director · <a href="mailto:chrisyoungcomic@gmail.com">chrisyoungcomic@gmail.com</a><br>Sample schools and sample numbers for now — no donations are being taken yet.</span>
+  <span><strong>The Kids Lunch Account</strong> · Chris Young, Founder &amp; Executive Director · <a href="mailto:executive.director@thekidslunchaccount.com">executive.director@thekidslunchaccount.com</a><br>Sample schools and sample numbers for now — no donations are being taken yet.</span>
   <span>No kid's name. Ever.</span>
 </div></footer>
 
@@ -440,11 +441,11 @@ document.getElementById("custom").addEventListener("input",function(e){
   };
 });
 function mailtoOut(id,subject,body,thanks){
-  var href="mailto:chrisyoungcomic@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  var href="mailto:executive.director@thekidslunchaccount.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   var o=document.getElementById(id); o.innerHTML="";
   var p=document.createElement("div"); p.textContent=thanks+"\n\nIf your email app didn't open, ";
   var a=document.createElement("a"); a.href=href; a.textContent="tap here to send it";
-  var tail=document.createTextNode(", or email chrisyoungcomic@gmail.com directly.");
+  var tail=document.createTextNode(", or email executive.director@thekidslunchaccount.com directly.");
   p.appendChild(a); p.appendChild(tail); o.appendChild(p); o.classList.add("show");
   window.location.href=href;
 }
